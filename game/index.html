@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mothlight Market — Spot the Difference</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="moth" aria-hidden="true">✦</div>
+      <div>
+        <h1>MOTHLIGHT MARKET</h1>
+        <p id="levelName">Level 1 · Lantern Row</p>
+      </div>
+    </div>
+    <div class="pill" id="leftPill" title="Differences still hiding"><span id="leftCount">7</span><small>LEFT TO FIND</small></div>
+    <div class="pill score"><span id="score">0</span><small>SCORE</small></div>
+    <div class="pill streak"><span id="streak">×1</span><small>STREAK</small></div>
+    <div id="timerWrap" title="Time remaining">
+      <div id="timerText">3:00</div>
+      <div id="timerBar"><div id="timerFill"></div></div>
+    </div>
+    <nav class="tools" aria-label="Game tools">
+      <button id="hintBtn" title="Hint (H)">💡 Hint <b id="hintCount">3</b></button>
+      <button id="lensBtn" title="Magnifier (M)">🔍 Lens</button>
+      <button id="pauseBtn" title="Pause (P)">⏸</button>
+      <button id="soundBtn" title="Sound on or off">♪</button>
+      <button id="menuBtn" title="Scene atlas (Esc)">☰ Atlas</button>
+    </nav>
+  </header>
+
+  <main id="stageWrap">
+    <canvas id="stage" width="1560" height="600" aria-label="Two near-identical pictures. Click a difference in either picture to mark it."></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <section id="overlay" class="hidden" aria-modal="true" role="dialog">
+      <div id="overlayCard"></div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <div id="foundDots" aria-label="Found progress"></div>
+    <p id="message">Click a difference in either picture. Wrong clicks cost 5 seconds.</p>
+    <p class="keys">Arrows move reticle · Enter marks · H hint · M lens · P pause</p>
+    <label class="relaxed"><input type="checkbox" id="relaxedToggle"> Relaxed (no timer)</label>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
